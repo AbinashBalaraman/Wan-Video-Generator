@@ -1,55 +1,38 @@
 # WanGen — AI Video Generation Pipeline
 
-GPU-optimized pipeline scripts for running Wan2.2 text-to-video and image-to-video AI models on cloud GPU platforms (Google Colab / Kaggle).
+## Overview
+WanGen is a highly optimized, GPU-accelerated pipeline designed for the execution of Wan2.2 text-to-video and image-to-video diffusion models. Engineered for deployment across cloud GPU infrastructures (such as Google Colab and Kaggle), it specifically implements FP8 quantization to facilitate the operation of 14-Billion parameter architectures within consumer-grade VRAM constraints.
 
-## Features
+## Architecture & Technology Stack
+*   **Modeling Engine**: PyTorch, Diffusers, HuggingFace
+*   **Workflow Integration**: ComfyUI
+*   **Hardware Target**: Nvidia T4, P100, Dual-GPU environments
+*   **Optimization**: FP8 memory quantization
 
-- **14B Parameter Models**: Run Wan2.2 large-scale video generation models
-- **FP8 Quantization**: Reduced memory usage for running on consumer GPUs
-- **Dual-GPU Support**: Distribute inference across multiple GPUs
-- **ComfyUI Integration**: Visual workflow pipelines for video generation
-- **Dataset Creator**: Tools for generating training data from text/image prompts
-- **Multiple Backends**: Diffusers, ComfyUI, and native HuggingFace inference
+## Core Features
+*   **Large-Scale Inference**: Capable of executing the full 14B parameter Wan2.2 models for high-fidelity video generation.
+*   **Memory Optimization**: Utilizes strict FP8 quantization techniques reducing overhead significantly.
+*   **Distributed Architecture**: Dual-GPU support routing workloads across asynchronous multi-GPU layers.
+*   **Data Orchestration**: Integrated toolkit for generating automated training datasets from dynamic text and image prompts.
 
-## Scripts
+## Setup and Installation
 
-| Script | Description | Platform |
-|--------|-------------|----------|
-| `Wan22_14B_Runner.py` | Main 14B model runner | Kaggle/Colab |
-| `Wan22_FP8_Runner.py` | FP8 quantized inference | Kaggle (T4/P100) |
-| `Wan22_Diffusers_T4.py` | Diffusers pipeline for T4 | Colab (T4) |
-| `Wan22_DualGPU_Generator.py` | Dual-GPU distributed generation | Multi-GPU |
-| `Wan22_14B_DatasetCreator.py` | Generate training datasets | Kaggle/Colab |
-| `ComfyUI_Wan2_2_Colab_Optimized.py` | ComfyUI workflow setup | Colab |
-| `ComfyUI_Wan2_2_Kaggle_Robust.py` | Robust Kaggle ComfyUI runner | Kaggle |
-| `Wan22_Native_HF.py` | Native HuggingFace pipeline | Any GPU |
+### Prerequisites
+*   Python 3.10+
+*   PyTorch 2.0+
+*   CUDA-compatible GPU (16GB+ VRAM minimum)
 
-## Quick Start
-
-```python
-# On Google Colab
-!pip install diffusers transformers accelerate
-from Wan22_Diffusers_T4 import generate_video
-
-video = generate_video(
-    prompt="A futuristic city at sunset",
-    num_frames=16,
-    height=480,
-    width=832
-)
-```
-
-## Requirements
-
-- Python 3.10+
-- PyTorch 2.0+
-- CUDA-compatible GPU (16GB+ VRAM recommended)
-- diffusers, transformers, accelerate
-
-## Tech Stack
-
-Python · PyTorch · Diffusers · HuggingFace · ComfyUI · Google Colab · Kaggle
+### Cloud Deployment (Google Colab/Kaggle)
+1. Clone the repository into the notebook environment:
+   ```bash
+   git clone https://github.com/AbinashBalaraman/Wan-Video-Generator.git
+   ```
+2. Install necessary tensor dependencies:
+   ```bash
+   pip install diffusers transformers accelerate
+   ```
+3. Select the required execution script based on the current hardware layout (e.g., `Wan22_Diffusers_T4.py` for T4 instances).
+4. Run the generator pipeline to synthesize video output.
 
 ## License
-
-MIT
+Provided for portfolio demonstration and educational purposes.
