@@ -1,0 +1,8 @@
+# Install a CUDA-compatible PyTorch build for your machine first.
+diffusers>=0.35.1,<1
+transformers>=4.51,<6
+accelerate>=1.2,<2
+safetensors>=0.5,<1
+sentencepiece>=0.2,<1
+Pillow>=10
+ftfy>=6
